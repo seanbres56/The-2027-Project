@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE 2027 PROJECT</title>
+<style>
+:root {
+  --bg:#101411; --panel:#191f1b; --green:#65c987;
+  --muted:#98a69c; --white:#f3f7f3; --border:#2c3830;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#151b17;padding:28px 18px;border-right:1px solid var(--border);flex-shrink:0}
+.brand{font-size:20px;font-weight:800;letter-spacing:1px}
+.brand span{color:var(--green)}
+.nav-title{font-size:10px;color:var(--muted);margin:35px 10px 12px;letter-spacing:2px}
+.nav button{display:block;width:100%;text-align:left;background:transparent;color:#b8c5bc;border:0;padding:12px;border-radius:8px;margin:3px 0;cursor:pointer;font-size:14px}
+.nav button:hover,.nav button.active{background:#25342a;color:white}
+.main{flex:1;padding:35px;max-width:1500px;margin:auto;width:100%}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:3px;font-weight:bold}
+h1{font-size:34px;margin:10px 0}
+.subtitle{color:var(--muted);font-size:14px}
+.hero{margin:30px 0;background:linear-gradient(120deg,#1d3024,#1b2420);border:1px solid #344b39;border-radius:15px;padding:28px}
+.hero h2{margin:0 0 8px;font-size:23px}
+.hero p{color:#b4c4b8;margin:0;line-height:1.6}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 15px}
+.section-head h2{font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.stat,.academy,.panel,.detail-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:19px}
+.stat strong{display:block;font-size:25px;margin:8px 0}
+.stat span{color:var(--muted);font-size:12px}
+.academies{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.academy{cursor:pointer;transition:.2s}
+.academy:hover{border-color:var(--green);transform:translateY(-2px)}
+.academy-top{display:flex;justify-content:space-between;align-items:center}
+.emoji{font-size:25px}
+.academy h3{font-size:16px;margin:15px 0 6px}
+.academy p{font-size:12px;color:var(--muted);margin:0 0 17px}
+.progress{height:6px;background:#303a33;border-radius:10px;overflow:hidden}
+.fill{height:100%;background:var(--green)}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.panel h3{font-size:15px;margin-top:0}
+.task{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px}
+.task:last-child{border:0}
+input[type=checkbox]{accent-color:var(--green);width:16px;height:16px}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.action,.back{background:var(--green);color:#102016;border:0;border-radius:7px;padding:10px 15px;font-weight:bold;cursor:pointer}
+.secondary,.back{background:#202923;color:white;border:1px solid var(--border)}
+.page{display:none}
+.page.active{display:block}
+.detail-box{margin-top:20px}
+.detail-box h3{margin-top:0}
+.detail-box p,.detail-box li{color:#b8c5bc;line-height:1.7;font-size:14px}
+footer{color:#68766d;font-size:11px;margin-top:35px;text-align:center}
+@media(max-width:750px){
+.layout{display:block}.sidebar{width:100%;padding:16px;border-right:0;border-bottom:1px solid var(--border)}
+.brand{margin-bottom:12px}.nav-title{display:none}.nav{display:flex;overflow-x:auto;gap:5px}
+.nav button{white-space:nowrap;width:auto;font-size:12px;padding:9px}
+.main{padding:22px 15px}.stats{grid-template-columns:1fr 1fr}
+.academies,.columns{grid-template-columns:1fr}h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">THE <span>2027</span><br>PROJECT</div>
+<div class="nav-title">MAIN MENU</div>
+<div class="nav">
+<button class="active" onclick="showPage('dashboard',this)">Overview</button>
+<button onclick="showPage('academies',this)">My Academies</button>
+<button onclick="showPage('habits',this)">Daily Habits</button>
+<button onclick="showPage('goals',this)">Goals & Milestones</button>
+</div>
+<div class="nav-title">YOUR MISSION</div>
+<p class="subtitle" style="padding:0 10px;line-height:1.7">Build skills. Stay consistent. Make progress every day.</p>
+</aside>
+
+<main class="main">
+<section id="dashboard" class="page active">
+<div class="eyebrow">YOUR PERSONAL DEVELOPMENT HQ</div>
+<h1>Welcome to your project.</h1>
+<div class="subtitle">One year. Seven academies. Continuous improvement.</div>
+<div class="hero">
+<div class="eyebrow">THE MISSION</div>
+<h2>Make 2027 count.</h2>
+<p>Develop your athletic ability, expand your knowledge, build new skills and become more disciplined. Track the work, not just the results.</p>
+</div>
+<div class="stats">
+<div class="stat"><span>ACADEMIES</span><strong>7</strong><span>Areas of development</span></div>
+<div class="stat"><span>HABITS COMPLETED TODAY</span><strong id="doneCount">0</strong><span>Daily habits</span></div>
+<div class="stat"><span>PROJECT STATUS</span><strong>ACTIVE</strong><span>Keep building</span></div>
+</div>
+<div class="section-head"><h2>Your Academies</h2><span class="subtitle">Select an academy to explore</span></div>
+<div class="academies" id="academyCards"></div>
+<div class="columns">
+<div class="panel"><h3>Today's checklist</h3><div id="dashboardTasks"></div><button class="action secondary" onclick="showPage('habits')">View all habits</button></div>
+<div class="panel"><h3>Project principles</h3>
+<div class="task">01 &nbsp; Consistency over perfection</div>
+<div class="task">02 &nbsp; Learn something every day</div>
+<div class="task">03 &nbsp; Track measurable progress</div>
+<div class="task">04 &nbsp; Review and improve weekly</div>
+</div>
+</div>
+</section>
+
+<section id="academies" class="page">
+<div class="eyebrow">YOUR LEARNING CENTERS</div><h1>My Academies</h1>
+<p class="subtitle">Seven areas. Seven paths to improvement.</p>
+<div class="academies" id="allAcademies"></div>
+</section>
+
+<section id="academyDetail" class="page">
+<button class="back" onclick="showPage('academies')">← Back to academies</button>
+<div id="detailContent"></div>
+</section>
+
+<section id="habits" class="page">
+<div class="eyebrow">BUILD YOUR ROUTINE</div><h1>Daily Habits</h1>
+<p class="subtitle">Check off your habits as you complete them.</p>
+<div class="panel" style="margin-top:25px"><div id="habitList"></div>
+<button class="action secondary" onclick="resetHabits()">Reset today's checklist</button></div>
+</section>
+
+<section id="goals" class="page">
+<div class="eyebrow">KEEP MOVING FORWARD</div><h1>Goals & Milestones</h1>
+<p class="subtitle">Your bigger objectives and the progress behind them.</p>
+<div class="panel" style="margin-top:25px" id="goalList"></div>
+</section>
+<footer>THE 2027 PROJECT · PERSONAL DEVELOPMENT DASHBOARD</footer>
+</main>
+</div>
+
+<script>
+const academies=[
+{id:"snapping",icon:"🏈",name:"D1 Long Snapping Academy",desc:"Technique, consistency, athletic ability and recruiting.",goal:"Work toward becoming a D1 college long snapper.",topics:["Snapping fundamentals and technique","Accuracy and consistency","Snap speed and timing","Blocking and athletic development","Camps, recruiting and highlight film"]},
+{id:"golf",icon:"⛳",name:"Golf Academy",desc:"Build golf knowledge, technique and course skills.",goal:"Prepare to make your high school golf team.",topics:["Grip, stance and alignment","Ball contact and swing fundamentals","Putting and short game","Course management and rules","Practice rounds and scoring"]},
+{id:"health",icon:"💪",name:"Health & Athletic Development",desc:"Build a strong athletic foundation through smart training and recovery.",goal:"Improve strength, mobility, conditioning and overall health.",topics:["Strength training fundamentals","Speed and conditioning","Flexibility and mobility","Balanced nutrition and hydration","Sleep and recovery"]},
+{id:"horse",icon:"🐎",name:"Horse Racing Academy",desc:"Learn the racing industry, horses, ownership and race analysis.",goal:"Understand horse racing and the business behind it.",topics:["Racing terminology and rules","Pedigrees and horse evaluation","Trainers, jockeys and racecourses","Buying and owning horses","Handicapping and probability simulations"]},
+{id:"investing",icon:"📈",name:"Investing Academy",desc:"Understand markets, financial concepts and long-term investing.",goal:"Build strong financial knowledge and decision-making skills.",topics:["Stocks, ETFs and dividends","Market structure and terminology","Reading charts and candlesticks","Fundamental and technical analysis","Paper trading and risk management"]},
+{id:"analytics",icon:"📊",name:"Sports Analytics Academy",desc:"Use data, statistics and probability to understand sports.",goal:"Become better at analyzing players, teams and sporting outcomes.",topics:["Sports statistics","Probability and expected value","Player and team comparisons","Performance trends","Hypothetical predictions and analysis"]},
+{id:"guitar",icon:"🎸",name:"Guitar Academy",desc:"Learn to play guitar through regular guided practice.",goal:"Become a confident guitar player.",topics:["Guitar parts and tuning","Basic chords","Strumming patterns","Tabs and simple melodies","Music theory and song practice"]}
+];
+const defaultHabits=["Practice a primary sport skill","Work on golf or athletic development","Complete a learning lesson","Practice guitar","Read or review notes","Prepare for tomorrow"];
+const goals=["Develop into a strong D1 long snapping prospect","Prepare for high school golf tryouts","Build consistent athletic and recovery habits","Complete beginner horse racing curriculum","Understand investing and financial markets","Improve sports statistics and probability skills","Learn guitar fundamentals and play songs"];
+let habits=JSON.parse(localStorage.getItem("projectHabits")||"{}");
+let completed=JSON.parse(localStorage.getItem("projectCompleted")||"{}");
+let day=new Date().toLocaleDateString();
+if(habits.day!==day){habits={day,checks:{}};save()}
+function save(){localStorage.setItem("projectHabits",JSON.stringify(habits));localStorage.setItem("projectCompleted",JSON.stringify(completed))}
+function card(a){let pct=completed[a.id]||0;return `<div class="academy" onclick="openAcademy('${a.id}')"><div class="academy-top"><span class="emoji">${a.icon}</span><span class="subtitle">OPEN →</span></div><h3>${a.name}</h3><p>${a.desc}</p><div class="progress"><div class="fill" style="width:${pct}%"></div></div><div class="progress-label"><span>Progress</span><span>${pct}%</span></div></div>`}
+function renderCards(){document.getElementById("academyCards").innerHTML=academies.map(card).join("");document.getElementById("allAcademies").innerHTML=academies.map(card).join("")}
+function showPage(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+if(id==="habits")renderHabits();
+if(id==="goals")renderGoals();
+}
+function openAcademy(id){
+let a=academies.find(x=>x.id===id);
+document.getElementById("detailContent").innerHTML=`<div class="eyebrow">${a.icon} ACADEMY</div><h1>${a.name}</h1><p class="subtitle">${a.desc}</p><div class="detail-box"><h3>Your objective</h3><p>${a.goal}</p></div><div class="detail-box"><h3>Curriculum roadmap</h3><ol>${a.topics.map(t=>`<li>${t}</li>`).join("")}</ol></div><div class="detail-box"><h3>Academy progress</h3><input id="progressSlider" type="range" min="0" max="100" value="${completed[id]||0}" oninput="updateProgress('${id}',this.value)"><p id="progressValue">${completed[id]||0}% complete</p></div>`;
+showPage("academyDetail");
+}
+function updateProgress(id,value){completed[id]=Number(value);save();document.getElementById("progressValue").textContent=value+"% complete";renderCards()}
+function renderHabits(){
+document.getElementById("habitList").innerHTML=defaultHabits.map((h,i)=>`<label class="task ${habits.checks[i]?"done":""}"><input type="checkbox" ${habits.checks[i]?"checked":""} onchange="toggleHabit(${i},this.checked)"><span>${h}</span></label>`).join("");
+document.getElementById("dashboardTasks").innerHTML=defaultHabits.slice(0,4).map((h,i)=>`<label class="task ${habits.checks[i]?"done":""}"><input type="checkbox" ${habits.checks[i]?"checked":""} onchange="toggleHabit(${i},this.checked)"><span>${h}</span></label>`).join("");
+document.getElementById("doneCount").textContent=Object.values(habits.checks).filter(Boolean).length;
+}
+function toggleHabit(i,v){habits.checks[i]=v;save();renderHabits()}
+function resetHabits(){habits.checks={};save();renderHabits()}
+function renderGoals(){document.getElementById("goalList").innerHTML=goals.map((g,i)=>`<label class="task"><input type="checkbox" ${localStorage.getItem("goal"+i)==="true"?"checked":""} onchange="localStorage.setItem('goal${i}',this.checked)"><span>${g}</span></label>`).join("")}
+document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+renderCards();renderHabits();renderGoals();
+</script>
+</body>
+</html>
