@@ -6,178 +6,313 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THE 2027 PROJECT</title>
 <style>
-:root {
-  --bg:#101411; --panel:#191f1b; --green:#65c987;
-  --muted:#98a69c; --white:#f3f7f3; --border:#2c3830;
+:root{
+ --bg:#0d120f;--panel:#171f19;--panel2:#202b22;
+ --green:#65cf8a;--muted:#9ba99e;--white:#f3f7f3;
+ --border:#2c3a30;--gold:#e6bd68;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#151b17;padding:28px 18px;border-right:1px solid var(--border);flex-shrink:0}
-.brand{font-size:20px;font-weight:800;letter-spacing:1px}
+.sidebar{width:250px;background:#131a15;border-right:1px solid var(--border);padding:27px 17px;flex-shrink:0}
+.brand{font-size:21px;font-weight:900;letter-spacing:1px;line-height:1.3;padding:0 9px}
 .brand span{color:var(--green)}
-.nav-title{font-size:10px;color:var(--muted);margin:35px 10px 12px;letter-spacing:2px}
-.nav button{display:block;width:100%;text-align:left;background:transparent;color:#b8c5bc;border:0;padding:12px;border-radius:8px;margin:3px 0;cursor:pointer;font-size:14px}
-.nav button:hover,.nav button.active{background:#25342a;color:white}
-.main{flex:1;padding:35px;max-width:1500px;margin:auto;width:100%}
-.eyebrow{color:var(--green);font-size:11px;letter-spacing:3px;font-weight:bold}
-h1{font-size:34px;margin:10px 0}
-.subtitle{color:var(--muted);font-size:14px}
-.hero{margin:30px 0;background:linear-gradient(120deg,#1d3024,#1b2420);border:1px solid #344b39;border-radius:15px;padding:28px}
-.hero h2{margin:0 0 8px;font-size:23px}
-.hero p{color:#b4c4b8;margin:0;line-height:1.6}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 15px}
-.section-head h2{font-size:19px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.stat,.academy,.panel,.detail-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:19px}
-.stat strong{display:block;font-size:25px;margin:8px 0}
-.stat span{color:var(--muted);font-size:12px}
-.academies{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.navtitle{font-size:10px;color:var(--muted);letter-spacing:2px;margin:34px 10px 12px}
+.nav button{display:block;width:100%;border:0;background:none;color:#adbaaf;text-align:left;padding:12px;border-radius:8px;margin:3px 0;font-size:13px}
+.nav button:hover,.nav button.active{background:#25372a;color:white}
+.main{flex:1;max-width:1500px;width:100%;padding:34px;margin:auto}
+.page{display:none}.page.active{display:block}
+.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--green);font-weight:bold}
+h1{font-size:32px;margin:10px 0}
+h2{font-size:21px}
+h3{font-size:16px}
+.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.hero{background:linear-gradient(120deg,#203a28,#17241b);border:1px solid #38513d;border-radius:15px;padding:30px;margin:27px 0}
+.hero h2{font-size:25px;margin:10px 0}
+.hero p{color:#c0d0c3;line-height:1.6;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.box,.academy,.lesson,.question{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:19px}
+.stat strong{font-size:26px;display:block;margin:8px 0}
+.stat span{font-size:11px;color:var(--muted)}
 .academy{cursor:pointer;transition:.2s}
 .academy:hover{border-color:var(--green);transform:translateY(-2px)}
-.academy-top{display:flex;justify-content:space-between;align-items:center}
-.emoji{font-size:25px}
-.academy h3{font-size:16px;margin:15px 0 6px}
-.academy p{font-size:12px;color:var(--muted);margin:0 0 17px}
-.progress{height:6px;background:#303a33;border-radius:10px;overflow:hidden}
-.fill{height:100%;background:var(--green)}
-.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
-.columns{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
-.panel h3{font-size:15px;margin-top:0}
-.task{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px}
-.task:last-child{border:0}
-input[type=checkbox]{accent-color:var(--green);width:16px;height:16px}
+.academy .emoji{font-size:27px}
+.academy h3{margin:13px 0 7px}
+.academy p{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}
+.progress{height:7px;background:#303a32;border-radius:10px;overflow:hidden;margin-top:15px}
+.fill{height:100%;background:var(--green);transition:width .2s}
+.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:8px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px}
+.btn{background:var(--green);color:#102016;border:0;border-radius:7px;padding:11px 16px;font-size:12px;font-weight:bold}
+.btn:hover{filter:brightness(1.1)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border);color:white}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.lesson{margin:12px 0}
+.lessonhead{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lesson p,.lesson li{color:#bdc9bf;font-size:13px;line-height:1.7}
+.lesson h3{margin:8px 0}
+.tag{font-size:10px;color:var(--green);background:#203629;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.lessoncontent{border-top:1px solid var(--border);margin-top:15px;padding-top:12px}
+.takeaway{background:#202b22;border-left:3px solid var(--green);padding:12px;font-size:12px;line-height:1.6;margin:14px 0}
+.option{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);color:white;padding:12px;border-radius:8px;margin:8px 0;font-size:13px}
+.option:hover{border-color:var(--green)}
+.option.correct{border-color:var(--green);background:#1e3927}
+.option.wrong{border-color:#c66b6b;background:#3a2222}
+.feedback{font-size:12px;line-height:1.6;margin:12px 0}
+.task{display:flex;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}
+.task input{accent-color:var(--green);width:17px;height:17px}
 .task.done span{text-decoration:line-through;color:var(--muted)}
-.action,.back{background:var(--green);color:#102016;border:0;border-radius:7px;padding:10px 15px;font-weight:bold;cursor:pointer}
-.secondary,.back{background:#202923;color:white;border:1px solid var(--border)}
-.page{display:none}
-.page.active{display:block}
-.detail-box{margin-top:20px}
-.detail-box h3{margin-top:0}
-.detail-box p,.detail-box li{color:#b8c5bc;line-height:1.7;font-size:14px}
-footer{color:#68766d;font-size:11px;margin-top:35px;text-align:center}
-@media(max-width:750px){
-.layout{display:block}.sidebar{width:100%;padding:16px;border-right:0;border-bottom:1px solid var(--border)}
-.brand{margin-bottom:12px}.nav-title{display:none}.nav{display:flex;overflow-x:auto;gap:5px}
-.nav button{white-space:nowrap;width:auto;font-size:12px;padding:9px}
-.main{padding:22px 15px}.stats{grid-template-columns:1fr 1fr}
-.academies,.columns{grid-template-columns:1fr}h1{font-size:27px}
+.back{margin-bottom:20px}
+.small{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:#68766d;font-size:10px;margin:40px 0 10px}
+@media(max-width:760px){
+ .layout{display:block}.sidebar{width:100%;padding:15px;border-right:0;border-bottom:1px solid var(--border)}
+ .brand{margin-bottom:14px}.navtitle{display:none}.nav{display:flex;overflow-x:auto;gap:5px}
+ .nav button{white-space:nowrap;width:auto;font-size:11px;padding:9px}
+ .main{padding:22px 14px}.grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}h1{font-size:27px}
+ .hero{padding:21px}
 }
 </style>
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar">
-<div class="brand">THE <span>2027</span><br>PROJECT</div>
-<div class="nav-title">MAIN MENU</div>
-<div class="nav">
-<button class="active" onclick="showPage('dashboard',this)">Overview</button>
-<button onclick="showPage('academies',this)">My Academies</button>
-<button onclick="showPage('habits',this)">Daily Habits</button>
-<button onclick="showPage('goals',this)">Goals & Milestones</button>
-</div>
-<div class="nav-title">YOUR MISSION</div>
-<p class="subtitle" style="padding:0 10px;line-height:1.7">Build skills. Stay consistent. Make progress every day.</p>
+ <div class="brand">THE <span>2027</span><br>PROJECT</div>
+ <div class="navtitle">NAVIGATION</div>
+ <div class="nav">
+  <button class="active" onclick="page('home',this)">⌂ Overview</button>
+  <button onclick="page('academies',this)">▦ My Academies</button>
+  <button onclick="page('habits',this)">✓ Daily Habits</button>
+  <button onclick="page('goals',this)">◆ Goals & Milestones</button>
+ </div>
+ <div class="navtitle">THE MISSION</div>
+ <p class="sub" style="padding:0 10px">Learn. Practice. Improve. Repeat.</p>
 </aside>
 
 <main class="main">
-<section id="dashboard" class="page active">
-<div class="eyebrow">YOUR PERSONAL DEVELOPMENT HQ</div>
-<h1>Welcome to your project.</h1>
-<div class="subtitle">One year. Seven academies. Continuous improvement.</div>
-<div class="hero">
-<div class="eyebrow">THE MISSION</div>
-<h2>Make 2027 count.</h2>
-<p>Develop your athletic ability, expand your knowledge, build new skills and become more disciplined. Track the work, not just the results.</p>
-</div>
-<div class="stats">
-<div class="stat"><span>ACADEMIES</span><strong>7</strong><span>Areas of development</span></div>
-<div class="stat"><span>HABITS COMPLETED TODAY</span><strong id="doneCount">0</strong><span>Daily habits</span></div>
-<div class="stat"><span>PROJECT STATUS</span><strong>ACTIVE</strong><span>Keep building</span></div>
-</div>
-<div class="section-head"><h2>Your Academies</h2><span class="subtitle">Select an academy to explore</span></div>
-<div class="academies" id="academyCards"></div>
-<div class="columns">
-<div class="panel"><h3>Today's checklist</h3><div id="dashboardTasks"></div><button class="action secondary" onclick="showPage('habits')">View all habits</button></div>
-<div class="panel"><h3>Project principles</h3>
-<div class="task">01 &nbsp; Consistency over perfection</div>
-<div class="task">02 &nbsp; Learn something every day</div>
-<div class="task">03 &nbsp; Track measurable progress</div>
-<div class="task">04 &nbsp; Review and improve weekly</div>
-</div>
-</div>
+<section class="page active" id="home">
+ <div class="eyebrow">YOUR PERSONAL DEVELOPMENT HEADQUARTERS</div>
+ <h1>THE 2027 PROJECT</h1>
+ <p class="sub">Seven academies. One mission. Make every year count.</p>
+ <div class="hero">
+  <div class="eyebrow">YOUR MISSION</div>
+  <h2>Build the best version of your skill set.</h2>
+  <p>Develop as an athlete, student of the game, investor, musician and lifelong learner. Your progress is built through consistent work.</p>
+  <button class="btn" onclick="page('academies')">Explore your academies →</button>
+ </div>
+ <div class="stats">
+  <div class="box stat"><span>ACADEMIES</span><strong>7</strong><span>Development areas</span></div>
+  <div class="box stat"><span>LESSONS COMPLETED</span><strong id="lessonTotal">0</strong><span>Across all academies</span></div>
+  <div class="box stat"><span>QUIZ QUESTIONS CORRECT</span><strong id="correctTotal">0</strong><span>Knowledge gained</span></div>
+ </div>
+ <div class="sectionhead"><h2>Your Academies</h2><span class="small">Select to enter</span></div>
+ <div class="grid" id="homeCards"></div>
+ <div class="sectionhead"><h2>Today's habits</h2></div>
+ <div class="box" id="homeHabits"></div>
 </section>
 
-<section id="academies" class="page">
-<div class="eyebrow">YOUR LEARNING CENTERS</div><h1>My Academies</h1>
-<p class="subtitle">Seven areas. Seven paths to improvement.</p>
-<div class="academies" id="allAcademies"></div>
+<section class="page" id="academies">
+ <div class="eyebrow">YOUR LEARNING CENTERS</div>
+ <h1>My Academies</h1>
+ <p class="sub">Choose an academy to access lessons, quizzes and challenges.</p>
+ <div class="grid" id="allCards"></div>
 </section>
 
-<section id="academyDetail" class="page">
-<button class="back" onclick="showPage('academies')">← Back to academies</button>
-<div id="detailContent"></div>
+<section class="page" id="detail">
+ <button class="btn secondary back" onclick="page('academies')">← All Academies</button>
+ <div id="detailContent"></div>
 </section>
 
-<section id="habits" class="page">
-<div class="eyebrow">BUILD YOUR ROUTINE</div><h1>Daily Habits</h1>
-<p class="subtitle">Check off your habits as you complete them.</p>
-<div class="panel" style="margin-top:25px"><div id="habitList"></div>
-<button class="action secondary" onclick="resetHabits()">Reset today's checklist</button></div>
+<section class="page" id="habits">
+ <div class="eyebrow">DAILY CONSISTENCY</div><h1>Daily Habits</h1>
+ <p class="sub">Build a routine that supports your goals. Check off each activity when completed.</p>
+ <div class="box" id="habitContent"></div>
 </section>
 
-<section id="goals" class="page">
-<div class="eyebrow">KEEP MOVING FORWARD</div><h1>Goals & Milestones</h1>
-<p class="subtitle">Your bigger objectives and the progress behind them.</p>
-<div class="panel" style="margin-top:25px" id="goalList"></div>
+<section class="page" id="goals">
+ <div class="eyebrow">THE BIG PICTURE</div><h1>Goals & Milestones</h1>
+ <p class="sub">Track the major objectives you're working toward.</p>
+ <div class="box" id="goalContent"></div>
 </section>
-<footer>THE 2027 PROJECT · PERSONAL DEVELOPMENT DASHBOARD</footer>
+<footer>THE 2027 PROJECT · PERSONAL DEVELOPMENT PLATFORM</footer>
 </main>
 </div>
 
 <script>
-const academies=[
-{id:"snapping",icon:"🏈",name:"D1 Long Snapping Academy",desc:"Technique, consistency, athletic ability and recruiting.",goal:"Work toward becoming a D1 college long snapper.",topics:["Snapping fundamentals and technique","Accuracy and consistency","Snap speed and timing","Blocking and athletic development","Camps, recruiting and highlight film"]},
-{id:"golf",icon:"⛳",name:"Golf Academy",desc:"Build golf knowledge, technique and course skills.",goal:"Prepare to make your high school golf team.",topics:["Grip, stance and alignment","Ball contact and swing fundamentals","Putting and short game","Course management and rules","Practice rounds and scoring"]},
-{id:"health",icon:"💪",name:"Health & Athletic Development",desc:"Build a strong athletic foundation through smart training and recovery.",goal:"Improve strength, mobility, conditioning and overall health.",topics:["Strength training fundamentals","Speed and conditioning","Flexibility and mobility","Balanced nutrition and hydration","Sleep and recovery"]},
-{id:"horse",icon:"🐎",name:"Horse Racing Academy",desc:"Learn the racing industry, horses, ownership and race analysis.",goal:"Understand horse racing and the business behind it.",topics:["Racing terminology and rules","Pedigrees and horse evaluation","Trainers, jockeys and racecourses","Buying and owning horses","Handicapping and probability simulations"]},
-{id:"investing",icon:"📈",name:"Investing Academy",desc:"Understand markets, financial concepts and long-term investing.",goal:"Build strong financial knowledge and decision-making skills.",topics:["Stocks, ETFs and dividends","Market structure and terminology","Reading charts and candlesticks","Fundamental and technical analysis","Paper trading and risk management"]},
-{id:"analytics",icon:"📊",name:"Sports Analytics Academy",desc:"Use data, statistics and probability to understand sports.",goal:"Become better at analyzing players, teams and sporting outcomes.",topics:["Sports statistics","Probability and expected value","Player and team comparisons","Performance trends","Hypothetical predictions and analysis"]},
-{id:"guitar",icon:"🎸",name:"Guitar Academy",desc:"Learn to play guitar through regular guided practice.",goal:"Become a confident guitar player.",topics:["Guitar parts and tuning","Basic chords","Strumming patterns","Tabs and simple melodies","Music theory and song practice"]}
+const courses=[
+{
+ id:"snap",icon:"🏈",name:"D1 Long Snapping",desc:"Technique, consistency, athletic development and recruiting.",
+ goal:"Work toward becoming a D1 college long snapper.",
+ lessons:[
+ ["Understanding the Long Snapper","The long snapper is a specialist responsible for delivering consistent snaps on punts and place-kicks. Accuracy, timing, repeatability and composure matter. Coaches evaluate more than one impressive snap: they look for consistency over time.","A reliable snap is repeatable, accurate and on time.","What is a key responsibility of a long snapper?",["Deliver an accurate snap consistently","Call offensive plays","Return kickoffs"],0,"Consistency and accuracy are central to the position."],
+ ["Building a Repeatable Setup","A consistent setup helps create a repeatable movement. Learn your stance, hand placement, balance and starting position with your specialist coach. Small setup changes can affect the result.","A repeatable setup gives you a dependable starting point.","Why is a consistent setup useful?",["It makes every snap faster automatically","It creates a repeatable starting position","It replaces practice"],1,"A repeatable starting position makes technique easier to evaluate."],
+ ["Evaluating Your Performance","Track your snaps in practice. Record accurate deliveries, timing, consistency and coach feedback. Use video to identify patterns rather than judging yourself on one attempt.","Measure performance over multiple sessions.","What is the best way to evaluate consistency?",["Judge only your best snap","Track results over multiple sessions","Change technique after every snap"],1,"A larger sample gives a more useful picture of consistency."]
+ ],
+ challenge:"Complete a coach-approved snapping practice and record your accuracy and feedback."
+},
+{
+ id:"golf",icon:"⛳",name:"Golf Academy",desc:"Swing fundamentals, short game, rules and course management.",
+ goal:"Prepare to make your high school golf team.",
+ lessons:[
+ ["Grip, Stance and Alignment","Your grip influences how the clubface behaves. Your stance provides balance, and alignment helps aim the club and body toward the intended target. Practice these fundamentals slowly before focusing on power.","Good golf starts with setup fundamentals.","What should alignment help you do?",["Aim consistently toward your target","Swing as hard as possible","Keep your feet together"],0,"Alignment helps establish your intended direction."],
+ ["Understanding Ball Contact","Solid contact happens when the club meets the ball in the intended part of the swing. Practice controlled swings and observe your contact. Thin, heavy, toe and heel strikes are different patterns that can be diagnosed with feedback.","Contact quality matters more than trying to swing harder.","What should you prioritize when learning consistent contact?",["Maximum swing speed","Balanced, controlled contact","Changing clubs after every shot"],1,"Controlled contact is a useful foundation for improvement."],
+ ["The Short Game","Putting and chipping are important parts of scoring. Putting requires distance control and a reliable start line. Chipping requires choosing a suitable landing area and allowing the ball to roll toward the target.","Short-game practice can make a major difference to scoring.","What is important when putting?",["Distance control and start line","Swinging as hard as possible","Always using a driver"],0,"Distance control and direction are core putting skills."]
+ ],
+ challenge:"Practice putting and controlled short-game movements in a safe designated practice area."
+},
+{
+ id:"health",icon:"💪",name:"Health & Athletic Development",desc:"Strength, mobility, conditioning, nutrition and recovery.",
+ goal:"Develop a strong, healthy athletic foundation.",
+ lessons:[
+ ["Training Fundamentals","Good training is built on technique, gradual progression, consistency and recovery. Choose exercises appropriate for your experience and learn movements with qualified coaching when needed.","Quality movement comes before adding difficulty.","What should come before increasing a lift's difficulty?",["Good technique","More weight every session","Skipping warm-ups"],0,"Technique supports safer and more effective training."],
+ ["Mobility and Flexibility","Mobility is your ability to move a joint through a useful range of motion. Flexibility is one part of that picture. Warm-ups, controlled movement and regular mobility work can support sport performance.","Movement quality is a useful training goal.","What is mobility?",["The ability to move through a range of motion","How much you can lift once","How quickly you can run one mile"],0,"Mobility describes how well you can move through a range."],
+ ["Recovery and Nutrition","Recovery includes sleep, rest, hydration and balanced meals. Young athletes need enough energy and nutrients to support growth, learning and sport. Avoid extreme diets or training through pain.","Recovery is part of athletic development, not time wasted.","Which is an important recovery habit?",["Skipping meals","Getting adequate sleep","Training hard through pain"],1,"Sleep supports recovery, learning and everyday health."]
+ ],
+ challenge:"Plan a balanced week that includes training, mobility, rest and enough sleep."
+},
+{
+ id:"horse",icon:"🐎",name:"Horse Racing Academy",desc:"Racing terminology, pedigrees, ownership and race analysis.",
+ goal:"Understand horse racing and the business behind it.",
+ lessons:[
+ ["How Horse Racing Works","A horse race is a competition where horses run over a set course. Race conditions can include distance, surface, age restrictions and eligibility. Understanding the conditions is a first step toward understanding a race.","Always read the race conditions before analyzing a field.","What does race distance describe?",["The length of the course","The horse's age","The trainer's experience"],0,"Distance describes how long the race is."],
+ ["Pedigrees and Bloodlines","A pedigree is a horse's recorded ancestry. It can help explain family lines and historical performance patterns. Sire means father; dam means mother. Pedigree is one factor among many and does not guarantee ability.","A pedigree provides background, not a guarantee.","What does 'dam' mean?",["The horse's mother","The horse's trainer","The horse's stable"],0,"The dam is the horse's mother."],
+ ["Understanding Horse Ownership","Owning a racehorse can involve purchase price, training, veterinary care, transport, insurance and other ongoing expenses. Ownership structures vary, including partnerships and syndicates. A responsible evaluation considers the full costs and risks.","The purchase price is only one part of ownership.","Which is an ongoing ownership cost?",["Veterinary care","A race's finishing order","The jockey's racing number"],0,"Veterinary care is one of the continuing costs of ownership."]
+ ],
+ challenge:"Choose a publicly documented racehorse and write a short profile covering pedigree, trainer, racing history and ownership considerations. No purchase or betting required."
+},
+{
+ id:"invest",icon:"📈",name:"Investing Academy",desc:"Stocks, ETFs, financial markets and long-term investing.",
+ goal:"Build financial literacy and informed decision-making.",
+ lessons:[
+ ["What Is a Stock?","A stock represents a share of ownership in a company. Stock prices can move because of business results, expectations, economic conditions and investor sentiment. A share price alone does not tell you whether a company is valuable.","A stock represents ownership in a business.","What does buying a stock generally represent?",["Ownership in a company","A guaranteed payment","A loan from the government"],0,"A stock is an ownership share."],
+ ["Understanding ETFs","An exchange-traded fund, or ETF, is a fund that trades on an exchange. Many ETFs hold a collection of investments. Some track an index, which can provide exposure to multiple companies through one fund.","An ETF can hold a basket of investments.","What does an index ETF often aim to do?",["Track a market index","Guarantee a profit","Avoid all market risk"],0,"Index ETFs are designed to track a selected index."],
+ ["Risk and Diversification","Diversification means spreading investments across different assets or companies. It can reduce the impact of one investment performing poorly, but it cannot eliminate market risk. Learning about risk is essential before making financial decisions.","Diversification can manage risk, not remove it.","What is diversification?",["Spreading investments across different holdings","Putting everything into one company","Buying only after a price rises"],0,"Diversification reduces concentration in one investment."]
+ ],
+ challenge:"Create a fictional investment portfolio and explain how diversification works. Use a paper portfolio, not real trades."
+},
+{
+ id:"analytics",icon:"📊",name:"Sports Analytics",desc:"Statistics, probability, performance and data analysis.",
+ goal:"Become better at analyzing players, teams and sporting outcomes.",
+ lessons:[
+ ["Understanding Basic Statistics","Averages summarize data. The mean is the total divided by the number of observations. The median is the middle value when results are sorted. Both can describe performance, but they tell slightly different stories.","Choose the statistic that best describes the question.","What is the mean?",["The total divided by the number of values","The largest value","The middle value only"],0,"The mean is calculated by dividing the sum by the count."],
+ ["Understanding Probability","Probability describes how likely an event is. It ranges from 0, meaning impossible, to 1, meaning certain. A probability is not a guarantee of what will happen in one individual event.","Probability describes likelihood, not certainty.","What does a probability of 0.5 mean?",["A 50% chance","A guaranteed outcome","An impossible outcome"],0,"0.5 is equivalent to a 50% probability."],
+ ["Analyzing Player Performance","A useful player analysis considers several statistics, role, opponent, playing time and recent context. One statistic rarely tells the whole story. Comparisons should use similar situations and enough observations.","Context makes statistics more meaningful.","Why should you consider playing time?",["It helps put raw statistics into context","It always predicts the next result","It makes other statistics unnecessary"],0,"Playing time helps explain the opportunity behind a statistic."]
+ ],
+ challenge:"Choose a player and compare three performance statistics across several games. Explain what the numbers do and do not tell you."
+},
+{
+ id:"guitar",icon:"🎸",name:"Guitar Academy",desc:"Tuning, chords, strumming, tabs and music theory.",
+ goal:"Become a confident guitar player.",
+ lessons:[
+ ["Getting to Know Your Guitar","A standard six-string guitar has strings named E, A, D, G, B and E from thickest to thinnest. The headstock holds the tuning machines, the neck contains the frets, and the body helps project sound.","Learn the parts and string names first.","What is the thickest string normally called?",["Low E","High E","B"],0,"The thickest string is the low E string."],
+ ["Your First Chords","A chord is a group of notes played together. Beginner guitarists often start with open chords such as Em, G, C and D. Learn each finger position slowly and aim for clear notes without excessive tension.","Slow, clean chord changes build a foundation.","What is a chord?",["Several notes played together","A single guitar string","A guitar tuning machine"],0,"A chord combines multiple notes."],
+ ["Strumming and Rhythm","Strumming patterns combine downstrokes and upstrokes. Start slowly with a steady count and even timing. A metronome can help you keep a consistent rhythm as you practice.","Steady rhythm is more important than speed at first.","What helps develop consistent rhythm?",["Practicing with a steady count or metronome","Strumming randomly","Playing as fast as possible"],0,"A steady count helps build timing."]
+ ],
+ challenge:"Practice tuning your guitar and switching between two beginner chords for 10 minutes."
+}
 ];
-const defaultHabits=["Practice a primary sport skill","Work on golf or athletic development","Complete a learning lesson","Practice guitar","Read or review notes","Prepare for tomorrow"];
-const goals=["Develop into a strong D1 long snapping prospect","Prepare for high school golf tryouts","Build consistent athletic and recovery habits","Complete beginner horse racing curriculum","Understand investing and financial markets","Improve sports statistics and probability skills","Learn guitar fundamentals and play songs"];
-let habits=JSON.parse(localStorage.getItem("projectHabits")||"{}");
-let completed=JSON.parse(localStorage.getItem("projectCompleted")||"{}");
-let day=new Date().toLocaleDateString();
-if(habits.day!==day){habits={day,checks:{}};save()}
-function save(){localStorage.setItem("projectHabits",JSON.stringify(habits));localStorage.setItem("projectCompleted",JSON.stringify(completed))}
-function card(a){let pct=completed[a.id]||0;return `<div class="academy" onclick="openAcademy('${a.id}')"><div class="academy-top"><span class="emoji">${a.icon}</span><span class="subtitle">OPEN →</span></div><h3>${a.name}</h3><p>${a.desc}</p><div class="progress"><div class="fill" style="width:${pct}%"></div></div><div class="progress-label"><span>Progress</span><span>${pct}%</span></div></div>`}
-function renderCards(){document.getElementById("academyCards").innerHTML=academies.map(card).join("");document.getElementById("allAcademies").innerHTML=academies.map(card).join("")}
-function showPage(id,btn){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-if(btn)btn.classList.add("active");
-if(id==="habits")renderHabits();
-if(id==="goals")renderGoals();
+
+const habitNames=[
+ "Practice long snapping or a primary sport skill",
+ "Work on golf fundamentals",
+ "Complete one academy lesson",
+ "Practice guitar",
+ "Do appropriate mobility or recovery work",
+ "Review goals and prepare for tomorrow"
+];
+const goalNames=[
+ "Develop into a D1 long snapping prospect",
+ "Prepare for high school golf tryouts",
+ "Build consistent athletic and recovery habits",
+ "Complete the beginner horse racing curriculum",
+ "Understand investing and financial markets",
+ "Improve sports statistics and probability skills",
+ "Learn guitar fundamentals and play songs"
+];
+
+let data=JSON.parse(localStorage.getItem("project2027v2")||"{}");
+if(!data.lessons)data.lessons={};
+if(!data.scores)data.scores={};
+if(!data.habits)data.habits={};
+if(!data.goals)data.goals={};
+if(!data.day)data.day=new Date().toDateString();
+if(data.day!==new Date().toDateString()){data.day=new Date().toDateString();data.habits={};}
+function save(){localStorage.setItem("project2027v2",JSON.stringify(data))}
+function doneCount(){return Object.values(data.lessons).filter(Boolean).length}
+function correctCount(){return Object.values(data.scores).reduce((a,b)=>a+b,0)}
+function courseProgress(c){return Math.round(c.lessons.filter((l,i)=>data.lessons[c.id+"-"+i]).length/c.lessons.length*100)}
+function card(c){let p=courseProgress(c);return `<div class="academy" onclick="openCourse('${c.id}')"><div class="emoji">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p><div class="progress"><div class="fill" style="width:${p}%"></div></div><div class="progressrow"><span>Course progress</span><span>${p}%</span></div></div>`}
+function renderCards(){
+ document.getElementById("homeCards").innerHTML=courses.map(card).join("");
+ document.getElementById("allCards").innerHTML=courses.map(card).join("");
+ document.getElementById("lessonTotal").textContent=doneCount();
+ document.getElementById("correctTotal").textContent=correctCount();
+ renderHomeHabits();
 }
-function openAcademy(id){
-let a=academies.find(x=>x.id===id);
-document.getElementById("detailContent").innerHTML=`<div class="eyebrow">${a.icon} ACADEMY</div><h1>${a.name}</h1><p class="subtitle">${a.desc}</p><div class="detail-box"><h3>Your objective</h3><p>${a.goal}</p></div><div class="detail-box"><h3>Curriculum roadmap</h3><ol>${a.topics.map(t=>`<li>${t}</li>`).join("")}</ol></div><div class="detail-box"><h3>Academy progress</h3><input id="progressSlider" type="range" min="0" max="100" value="${completed[id]||0}" oninput="updateProgress('${id}',this.value)"><p id="progressValue">${completed[id]||0}% complete</p></div>`;
-showPage("academyDetail");
+function page(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="habits")renderHabits();
+ if(id==="goals")renderGoals();
 }
-function updateProgress(id,value){completed[id]=Number(value);save();document.getElementById("progressValue").textContent=value+"% complete";renderCards()}
+function openCourse(id){
+ let c=courses.find(x=>x.id===id);
+ let p=courseProgress(c);
+ let html=`<div class="eyebrow">${c.icon} ACADEMY</div><h1>${c.name}</h1><p class="sub">${c.desc}</p>
+ <div class="box"><h3>Your objective</h3><p class="sub">${c.goal}</p><div class="progress"><div class="fill" style="width:${p}%"></div></div><div class="progressrow"><span>Course completion</span><span>${p}%</span></div></div>
+ <div class="sectionhead"><h2>Course curriculum</h2><span class="small">${c.lessons.length} lessons</span></div>`;
+ c.lessons.forEach((l,i)=>{
+ let key=c.id+"-"+i,complete=!!data.lessons[key];
+ html+=`<div class="lesson"><div class="lessonhead"><span class="tag">LESSON ${i+1}</span><span class="small">${complete?"✓ Completed":"Not completed"}</span></div>
+ <h3>${l[0]}</h3><p>${l[1]}</p>
+ <div class="takeaway"><b>KEY TAKEAWAY</b><br>${l[2]}</div>
+ <button class="btn secondary" onclick="showQuiz('${c.id}',${i})">Take lesson quiz →</button>
+ <button class="btn" onclick="completeLesson('${c.id}',${i})">${complete?"Completed ✓":"Mark lesson complete"}</button>
+ <div id="quiz-${key}"></div></div>`;
+ });
+ html+=`<div class="box" style="margin-top:20px"><div class="eyebrow">PRACTICAL CHALLENGE</div><h3>Put your knowledge into practice</h3><p class="sub">${c.challenge}</p></div>`;
+ document.getElementById("detailContent").innerHTML=html;
+ page("detail");
+}
+function completeLesson(id,i){
+ data.lessons[id+"-"+i]=true;save();openCourse(id);renderCards();
+}
+function showQuiz(id,i){
+ let c=courses.find(x=>x.id===id),l=c.lessons[i],key=id+"-"+i;
+ let target=document.getElementById("quiz-"+key);
+ target.innerHTML=`<div class="question"><div class="eyebrow">KNOWLEDGE CHECK</div><h3>${l[3]}</h3>${l[4].map((a,j)=>`<button class="option" onclick="answerQuiz('${id}',${i},${j},this)">${String.fromCharCode(65+j)}. ${a}</button>`).join("")}<div class="feedback" id="feedback-${key}"></div></div>`;
+}
+function answerQuiz(id,i,j,el){
+ let c=courses.find(x=>x.id===id),l=c.lessons[i],key=id+"-"+i;
+ let buttons=el.parentElement.querySelectorAll(".option");
+ buttons.forEach((b,k)=>{b.disabled=true;if(k===l[5])b.classList.add("correct")});
+ let good=j===l[5];
+ if(!good)el.classList.add("wrong");
+ if(good)data.scores[key]=1;
+ save();renderCards();
+ document.getElementById("feedback-"+key).innerHTML=(good?"<b style='color:var(--green)'>Correct!</b> ":"<b style='color:#e68a8a'>Not quite.</b> ")+l[6];
+}
 function renderHabits(){
-document.getElementById("habitList").innerHTML=defaultHabits.map((h,i)=>`<label class="task ${habits.checks[i]?"done":""}"><input type="checkbox" ${habits.checks[i]?"checked":""} onchange="toggleHabit(${i},this.checked)"><span>${h}</span></label>`).join("");
-document.getElementById("dashboardTasks").innerHTML=defaultHabits.slice(0,4).map((h,i)=>`<label class="task ${habits.checks[i]?"done":""}"><input type="checkbox" ${habits.checks[i]?"checked":""} onchange="toggleHabit(${i},this.checked)"><span>${h}</span></label>`).join("");
-document.getElementById("doneCount").textContent=Object.values(habits.checks).filter(Boolean).length;
+ document.getElementById("habitContent").innerHTML=habitNames.map((h,i)=>`<label class="task ${data.habits[i]?"done":""}"><input type="checkbox" ${data.habits[i]?"checked":""} onchange="toggleHabit(${i},this.checked)"><span>${h}</span></label>`).join("")+`<p class="small">${Object.values(data.habits).filter(Boolean).length} of ${habitNames.length} completed today.</p><button class="btn secondary" onclick="resetHabits()">Reset today's checklist</button>`;
 }
-function toggleHabit(i,v){habits.checks[i]=v;save();renderHabits()}
-function resetHabits(){habits.checks={};save();renderHabits()}
-function renderGoals(){document.getElementById("goalList").innerHTML=goals.map((g,i)=>`<label class="task"><input type="checkbox" ${localStorage.getItem("goal"+i)==="true"?"checked":""} onchange="localStorage.setItem('goal${i}',this.checked)"><span>${g}</span></label>`).join("")}
-document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
-renderCards();renderHabits();renderGoals();
+function renderHomeHabits(){
+ document.getElementById("homeHabits").innerHTML=habitNames.slice(0,4).map((h,i)=>`<label class="task ${data.habits[i]?"done":""}"><input type="checkbox" ${data.habits[i]?"checked":""} onchange="toggleHabit(${i},this.checked)"><span>${h}</span></label>`).join("")+`<button class="btn secondary" style="margin-top:12px" onclick="page('habits')">View all habits</button>`;
+}
+function toggleHabit(i,v){data.habits[i]=v;save();renderHabits();renderHomeHabits()}
+function resetHabits(){data.habits={};save();renderHabits();renderHomeHabits()}
+function renderGoals(){
+ document.getElementById("goalContent").innerHTML=goalNames.map((g,i)=>`<label class="task"><input type="checkbox" ${data.goals[i]?"checked":""} onchange="toggleGoal(${i},this.checked)"><span>${g}</span></label>`).join("")+`<p class="small">${Object.values(data.goals).filter(Boolean).length} of ${goalNames.length} goals marked complete.</p>`;
+}
+function toggleGoal(i,v){data.goals[i]=v;save();renderGoals()}
+renderCards();
+renderHabits();
+renderGoals();
 </script>
 </body>
 </html>
+
